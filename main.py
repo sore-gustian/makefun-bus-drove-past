@@ -1,4 +1,12 @@
-"""Write the single-sentence bus excuse to entry.txt."""
+"""Write the single-sentence bus excuse to entry.txt.
+
+Output directory precedence: argv[1], OUTPUT_DIR environment variable, or /output.
+
+The line stays strictly in the deadpan first-person voice of the bus itself,
+combining everyday transit cues (convex mirror, yellow cord, warm engine,
+on-time schedule) with an exact time (6:14) and named driver (Dave) before
+landing a final-clause twist about riders thanking the driver instead of the bus.
+"""
 
 import os
 import sys
@@ -12,9 +20,11 @@ SENTENCE = (
 
 
 def main() -> None:
-    out_dir = Path(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("OUTPUT_DIR", "/output"))
+    raw_dir = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("OUTPUT_DIR")
+    out_dir = Path(raw_dir.strip() if raw_dir and raw_dir.strip() else "/output")
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(SENTENCE + "\n", encoding="utf-8")
+    line = SENTENCE.strip()
+    (out_dir / "entry.txt").write_text(f"{line}\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
